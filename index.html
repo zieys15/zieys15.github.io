@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Al Fharezy — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Abril+Fatface&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0a1a;
+    --purple: #6b3fa0;
+    --purple2: #9b59d0;
+    --purple-light: #c084fc;
+    --pink: #f472b6;
+    --white: #ffffff;
+    --gray: #a89bc0;
+    --cartoon-bg: #fef9f0;
+    --cartoon-purple: #7c5cbf;
+    --cartoon-pink: #f472b6;
+    --cartoon-yellow: #fbbf24;
+    --cartoon-teal: #2dd4bf;
+    --cartoon-orange: #fb923c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,10,26,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,132,252,0.15);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; color: var(--purple-light); letter-spacing: 0.1em; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray); text-decoration: none; transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--pink); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--pink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ===== HERO ===== */
+  #home {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse 80% 70% at 50% 50%, #1e0a3c 0%, #0d0a1a 70%);
+  }
+
+  /* dot grid texture */
+  .hero-dots {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(192,132,252,0.18) 1px, transparent 1px);
+    background-size: 32px 32px;
+    animation: dotsShift 20s linear infinite;
+  }
+  @keyframes dotsShift { from { background-position: 0 0; } to { background-position: 32px 32px; } }
+
+  /* big circle behind */
+  .hero-circle {
+    position: absolute;
+    width: 650px; height: 650px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(107,63,160,0.35), rgba(244,114,182,0.1));
+    border: 2px solid rgba(192,132,252,0.2);
+    right: 5%; top: 50%; transform: translateY(-50%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-circle-inner {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(192,132,252,0.12);
+    right: 8.5%; top: 50%; transform: translateY(-50%);
+  }
+  @keyframes pulse { 0%,100% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-50%) scale(1.03); } }
+
+  /* scattered elements */
+  .scatter {
+    position: absolute; pointer-events: none; font-size: 0.6rem;
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.15em;
+    opacity: 0.12; color: var(--purple-light);
+    animation: floatEl 8s ease-in-out infinite;
+  }
+  @keyframes floatEl { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    width: 100%; max-width: 1200px;
+    padding: 8rem 4rem 4rem;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 2rem;
+  }
+
+  /* left text */
+  .hero-left { animation: fadeUp 0.9s ease both; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 1rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--pink); }
+
+  .hero-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.9; letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-big .outline-text {
+    -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+    color: transparent;
+  }
+
+  .hero-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--pink);
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .hero-roles {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;
+  }
+  .hero-role-tag {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.4rem 1rem;
+    border: 1.5px solid rgba(192,132,252,0.4);
+    border-radius: 100px; color: var(--purple-light);
+    background: rgba(107,63,160,0.15);
+    transition: all 0.3s;
+  }
+  .hero-role-tag:hover { background: rgba(107,63,160,0.4); border-color: var(--purple-light); }
+
+  .hero-btns { display: flex; gap: 1rem; }
+  .btn-primary {
+    padding: 0.8rem 2rem; background: var(--purple);
+    color: var(--white); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    border-radius: 4px; transition: all 0.3s; border: 2px solid var(--purple);
+  }
+  .btn-primary:hover { background: var(--purple2); border-color: var(--purple2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(107,63,160,0.4); }
+  .btn-outline {
+    padding: 0.8rem 2rem; border: 2px solid rgba(192,132,252,0.4);
+    color: var(--purple-light); font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+    border-radius: 4px; transition: all 0.3s;
+  }
+  .btn-outline:hover { background: rgba(192,132,252,0.1); border-color: var(--purple-light); }
+
+  /* right stats */
+  .hero-right {
+    display: flex; flex-direction: column; gap: 0.8rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+    min-width: 200px;
+  }
+  .hero-stat {
+    background: rgba(107,63,160,0.15);
+    border: 1px solid rgba(192,132,252,0.2);
+    border-radius: 10px; padding: 1rem 1.2rem;
+    transition: all 0.3s;
+  }
+  .hero-stat:hover { background: rgba(107,63,160,0.3); border-color: rgba(192,132,252,0.4); transform: translateX(-4px); }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; color: var(--purple-light); line-height: 1;
+  }
+  .hero-stat-label { font-size: 0.72rem; color: var(--gray); margin-top: 2px; line-height: 1.4; }
+  .hero-stat-label strong { display: block; color: rgba(255,255,255,0.8); font-size: 0.78rem; }
+
+  /* scroll indicator */
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray); animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--purple-light), transparent); }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+  /* ===== ABOUT ===== */
+  #about { padding: 8rem 4rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--purple-light); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(192,132,252,0.2); max-width: 60px; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.0; margin-bottom: 2rem;
+    color: var(--white); letter-spacing: 0.02em;
+  }
+
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { font-size: 0.95rem; color: var(--gray); line-height: 1.9; margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--white); }
+
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .about-tag {
+    font-size: 0.75rem; padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(192,132,252,0.25); border-radius: 100px; color: var(--purple-light);
+  }
+
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; }
+  .info-row .label { color: var(--gray); }
+  .info-row .value { color: var(--white); font-weight: 500; text-align: right; }
+
+  /* ===== TRANSITION ===== */
+  .transition-section {
+    padding: 6rem 4rem; text-align: center; position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #0d0a1a 0%, #1a0f2e 40%, var(--cartoon-bg) 100%);
+  }
+  .transition-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--white); margin-bottom: 1rem; position: relative; z-index: 2; letter-spacing: 0.05em;
+  }
+  .transition-sub { font-size: 0.9rem; color: rgba(255,255,255,0.5); position: relative; z-index: 2; }
+  .floating-stars { position: absolute; inset: 0; pointer-events: none; }
+  .star {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--purple-light); opacity: 0.4;
+    animation: twinkle 3s infinite alternate;
+  }
+  @keyframes twinkle { 0% { opacity: 0.2; transform: scale(0.8); } 100% { opacity: 0.8; transform: scale(1.2); } }
+
+  /* ===== CARTOON SECTIONS ===== */
+  #organization { background: var(--cartoon-bg); padding: 6rem 4rem; }
+  .cartoon-section-label { font-family: 'Nunito', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cartoon-purple); margin-bottom: 0.8rem; font-weight: 700; }
+  .cartoon-section-title { font-family: 'Abril Fatface', serif; font-size: clamp(2.5rem, 4vw, 3.5rem); color: #1a1a2e; margin-bottom: 0.5rem; line-height: 1.1; }
+  .cartoon-section-sub { font-family: 'Nunito', sans-serif; font-size: 0.95rem; color: #666; margin-bottom: 3rem; }
+
+  .org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .org-card {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    border: 2.5px solid #1a1a2e; box-shadow: 5px 5px 0 #1a1a2e;
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .org-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .org-card.purple::before { background: var(--cartoon-purple); }
+  .org-card.pink::before { background: var(--cartoon-pink); }
+  .org-card.yellow::before { background: var(--cartoon-yellow); }
+  .org-card.teal::before { background: var(--cartoon-teal); }
+  .org-card.orange::before { background: var(--cartoon-orange); }
+  .org-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 #1a1a2e; }
+  .org-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.8rem; }
+  .org-emoji { font-size: 2rem; line-height: 1; }
+  .org-period { font-family: 'Nunito', sans-serif; font-size: 0.7rem; font-weight: 700; color: #999; letter-spacing: 0.05em; text-align: right; }
+  .org-role { font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800; color: #1a1a2e; margin-bottom: 0.2rem; line-height: 1.3; }
+  .org-place { font-family: 'Nunito', sans-serif; font-size: 0.8rem; color: #666; margin-bottom: 0.8rem; }
+  .org-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+  .org-bullets li { font-family: 'Nunito', sans-serif; font-size: 0.8rem; color: #444; padding-left: 1rem; position: relative; line-height: 1.5; }
+  .org-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--cartoon-purple); font-size: 0.7rem; }
+  .org-card.pink .org-bullets li::before { color: var(--cartoon-pink); }
+  .org-card.yellow .org-bullets li::before { color: #d97706; }
+  .org-card.teal .org-bullets li::before { color: var(--cartoon-teal); }
+  .org-card.orange .org-bullets li::before { color: var(--cartoon-orange); }
+
+  /* ===== CREATIVE ===== */
+  #creative { background: #fff8f0; padding: 6rem 4rem; }
+  .creative-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .creative-card { background: white; border-radius: 16px; border: 2.5px solid #1a1a2e; box-shadow: 5px 5px 0 #1a1a2e; overflow: hidden; transition: all 0.2s; }
+  .creative-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 #1a1a2e; }
+  .creative-card-header { padding: 1.2rem 1.5rem 0.8rem; display: flex; align-items: center; gap: 0.8rem; border-bottom: 2px solid #f0f0f0; }
+  .creative-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 2px solid #1a1a2e; }
+  .creative-card-title { font-family: 'Nunito', sans-serif; font-size: 0.95rem; font-weight: 800; color: #1a1a2e; }
+  .creative-card-sub { font-family: 'Nunito', sans-serif; font-size: 0.75rem; color: #888; }
+  .creative-card-body { padding: 1rem 1.5rem 1.2rem; }
+  .creative-stats { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .creative-stat { text-align: center; }
+  .creative-stat-num { font-family: 'Abril Fatface', serif; font-size: 1.4rem; color: var(--cartoon-purple); line-height: 1; }
+  .creative-stat-label { font-family: 'Nunito', sans-serif; font-size: 0.65rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; }
+  .creative-desc { font-family: 'Nunito', sans-serif; font-size: 0.82rem; color: #555; line-height: 1.6; }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--cartoon-bg); padding: 6rem 4rem; text-align: center; }
+  .contact-card { max-width: 600px; margin: 0 auto; background: white; border-radius: 24px; border: 2.5px solid #1a1a2e; box-shadow: 8px 8px 0 #1a1a2e; padding: 3rem; }
+  .contact-emoji { font-size: 3rem; margin-bottom: 1rem; }
+  .contact-title { font-family: 'Abril Fatface', serif; font-size: 2rem; color: #1a1a2e; margin-bottom: 0.5rem; }
+  .contact-sub { font-family: 'Nunito', sans-serif; font-size: 0.9rem; color: #666; margin-bottom: 2rem; line-height: 1.6; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem; border: 2px solid #1a1a2e; border-radius: 12px; text-decoration: none; color: #1a1a2e; font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700; transition: all 0.2s; background: white; }
+  .contact-link:hover { background: var(--cartoon-purple); color: white; border-color: var(--cartoon-purple); transform: translateX(4px); }
+  .contact-link-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; background: #f0f0f0; flex-shrink: 0; transition: background 0.2s; }
+  .contact-link:hover .contact-link-icon { background: rgba(255,255,255,0.2); }
+
+  footer { background: var(--cartoon-bg); border-top: 2px solid #e0e0e0; padding: 1.5rem 4rem; text-align: center; font-family: 'Nunito', sans-serif; font-size: 0.8rem; color: #999; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero-content { grid-template-columns: 1fr; padding: 6rem 1.5rem 4rem; }
+    .hero-right { display: none; }
+    .hero-circle, .hero-circle-inner { display: none; }
+    #about { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    #organization, #creative, #contact { padding: 5rem 1.5rem; }
+    .transition-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo">Al Fharezy</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#organization">Organization</a></li>
+    <li><a href="#creative">Creative</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-dots"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle-inner"></div>
+
+  <!-- scattered letters -->
+  <span class="scatter" style="top:15%;left:5%;animation-delay:0s">PORTFOLIO</span>
+  <span class="scatter" style="top:70%;left:3%;animation-delay:1.5s">2026</span>
+  <span class="scatter" style="top:25%;right:5%;animation-delay:0.8s;font-size:0.5rem">COMMUNICATION</span>
+  <span class="scatter" style="bottom:20%;left:10%;animation-delay:2s;font-size:0.55rem">UB · MALANG</span>
+  <span class="scatter" style="top:80%;right:8%;animation-delay:1s">★</span>
+  <span class="scatter" style="top:45%;left:8%;animation-delay:3s;font-size:0.5rem">HR · CREATIVE · DATA</span>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Welcome to My Journey</div>
+      <h1 class="hero-big">
+        MUHAM<br>
+        <span class="outline-text">MAD AL</span><br>
+        FHAREZY
+      </h1>
+      <span class="hero-script">Welcome to My Journey ✨</span>
+      <div class="hero-roles">
+        <span class="hero-role-tag">Aspiring HR</span>
+        <span class="hero-role-tag">Social Media Specialist</span>
+        <span class="hero-role-tag">Event Organizer</span>
+        <span class="hero-role-tag">Data Analyst</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#organization" class="btn-primary">Explore My Work</a>
+        <a href="#contact" class="btn-outline">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="hero-stat-num">424K+</div>
+        <div class="hero-stat-label"><strong>TikTok Views</strong>Content Production</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">301</div>
+        <div class="hero-stat-label"><strong>Content Pieces</strong>Kompas Gramedia Internship</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">90+</div>
+        <div class="hero-stat-label"><strong>Team Members Led</strong>Largest Committee</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2+</div>
+        <div class="hero-stat-label"><strong>Years Experience</strong>Org & Professional Roles</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">THE PERSON<br>BEHIND THE WORK.</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a <strong>Communication Science student at Universitas Brawijaya</strong> with hands-on experience in social media management, content production, digital communication, and organizational coordination.</p>
+      <p>Over the past 2+ years, I've managed multi-platform social media accounts, produced content reaching 424,000+ TikTok views, and led teams of up to 90 people in large-scale events — all while developing a strong interest in <strong>Human Resources and People Development</strong>.</p>
+      <p>Currently working as a <strong>Student Employee</strong> at the Department of Communication Science, UB — managing digital platforms, handling audience communications, and maintaining the department's official website.</p>
+      <div class="about-tags">
+        <span class="about-tag">HR & People Development</span>
+        <span class="about-tag">Social Media</span>
+        <span class="about-tag">Event Management</span>
+        <span class="about-tag">Content Creation</span>
+        <span class="about-tag">Data Analysis</span>
+        <span class="about-tag">Graphic Design</span>
+      </div>
+    </div>
+    <div>
+      <div class="info-row"><span class="label">University</span><span class="value">Universitas Brawijaya</span></div>
+      <div class="info-row"><span class="label">Major</span><span class="value">Communication Science</span></div>
+      <div class="info-row"><span class="label">Location</span><span class="value">Malang, East Java</span></div>
+      <div class="info-row"><span class="label">Status</span><span class="value">Open to Opportunities</span></div>
+      <div class="info-row"><span class="label">Target Roles</span><span class="value">HR · Creative · Data Analyst</span></div>
+      <div class="info-row"><span class="label">LinkedIn</span><span class="value"><a href="https://linkedin.com/in/muhammad-al-fharezy-569518297" target="_blank" style="color:var(--purple-light);text-decoration:none;">View Profile →</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSITION -->
+<div class="transition-section">
+  <div class="floating-stars" id="stars"></div>
+  <p class="transition-text reveal">NOW, LET'S GET INTO THE FUN PART ✨</p>
+  <p class="transition-sub reveal">Scroll down to explore my work & experiences</p>
+</div>
+
+<!-- ORGANIZATION -->
+<section id="organization">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="reveal">
+      <div class="cartoon-section-label">Experience</div>
+      <h2 class="cartoon-section-title">Organization &<br>Leadership</h2>
+      <p class="cartoon-section-sub">Roles I've held, teams I've led, events I've organized.</p>
+    </div>
+    <div class="org-grid">
+      <div class="org-card purple reveal">
+        <div class="org-card-top"><div class="org-emoji">🏛️</div><div class="org-period">Jan 2026 – Present</div></div>
+        <div class="org-role">Student Employee</div>
+        <div class="org-place">Dept. of Communication Science, UB</div>
+        <ul class="org-bullets">
+          <li>Managed 3 official Instagram accounts & WhatsApp Business</li>
+          <li>Maintained & produced articles for komunikasi.ub.ac.id</li>
+          <li>Handled lab borrowing admin & coordination</li>
+        </ul>
+      </div>
+      <div class="org-card pink reveal">
+        <div class="org-card-top"><div class="org-emoji">📻</div><div class="org-period">Aug – Dec 2025</div></div>
+        <div class="org-role">Social Media Specialist Intern</div>
+        <div class="org-place">Kompas Gramedia Group (Kalimaya FM)</div>
+        <ul class="org-bullets">
+          <li>Produced 301 pieces of content for Instagram & TikTok</li>
+          <li>Operated OBS for live talkshow streaming</li>
+          <li>Edited audio with Adobe Audition</li>
+        </ul>
+      </div>
+      <div class="org-card yellow reveal">
+        <div class="org-card-top"><div class="org-emoji">👥</div><div class="org-period">Feb – Dec 2025</div></div>
+        <div class="org-role">Deputy Head — Kominfo Bureau</div>
+        <div class="org-place">HIMANIKA FISIP UB</div>
+        <ul class="org-bullets">
+          <li>Supervised & mentored bureau members</li>
+          <li>Led website development project (3-member team)</li>
+          <li>Coordinated with all divisions across HIMANIKA UB</li>
+        </ul>
+      </div>
+      <div class="org-card teal reveal">
+        <div class="org-card-top"><div class="org-emoji">🎪</div><div class="org-period">Jun 2024 – Jan 2025</div></div>
+        <div class="org-role">Vice Project Officer — Univday 10.0</div>
+        <div class="org-place">SMAN 1 Palimanan</div>
+        <ul class="org-bullets">
+          <li>Led 90-member organizing committee</li>
+          <li>Facilitated Campus Expo for 1,200 students</li>
+          <li>Organized 2 soft skills development event series</li>
+        </ul>
+      </div>
+      <div class="org-card orange reveal">
+        <div class="org-card-top"><div class="org-emoji">📱</div><div class="org-period">Mar – Dec 2024</div></div>
+        <div class="org-role">Core Staff — Kominfo Bureau</div>
+        <div class="org-place">HIMANIKA FISIP UB</div>
+        <ul class="org-bullets">
+          <li>Managed 5 platforms: IG, TikTok, YouTube, X, LINE OA</li>
+          <li>Produced content with 424,000+ TikTok views</li>
+          <li>Designed all visual & informational materials</li>
+        </ul>
+      </div>
+      <div class="org-card purple reveal">
+        <div class="org-card-top"><div class="org-emoji">🤝</div><div class="org-period">Oct – Dec 2023</div></div>
+        <div class="org-role">Internal Management Staff (MOI)</div>
+        <div class="org-place">HIMANIKA FISIP UB</div>
+        <ul class="org-bullets">
+          <li>Participated in 3 internal work programs</li>
+          <li>Liaison for Medkraf division — weekly welfare check-ins</li>
+          <li>Monitored 149+ member organizational climate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATIVE -->
+<section id="creative">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="reveal">
+      <div class="cartoon-section-label">Portfolio</div>
+      <h2 class="cartoon-section-title">Creative<br>Work</h2>
+      <p class="cartoon-section-sub">Content, design, and digital communication — by the numbers.</p>
+    </div>
+    <div class="creative-grid">
+      <div class="creative-card reveal">
+        <div class="creative-card-header">
+          <div class="creative-icon" style="background:#f3e8ff;">📊</div>
+          <div><div class="creative-card-title">Kominfo HIMANIKA UB</div><div class="creative-card-sub">Social Media Management · 2024</div></div>
+        </div>
+        <div class="creative-card-body">
+          <div class="creative-stats">
+            <div class="creative-stat"><div class="creative-stat-num">424K+</div><div class="creative-stat-label">TikTok Views</div></div>
+            <div class="creative-stat"><div class="creative-stat-num">5,183</div><div class="creative-stat-label">IG Followers</div></div>
+            <div class="creative-stat"><div class="creative-stat-num">34K+</div><div class="creative-stat-label">Reels Views</div></div>
+          </div>
+          <p class="creative-desc">Managed 5 platforms, designed all visual content, and produced weekly content for HIMANIKA UB's digital channels.</p>
+        </div>
+      </div>
+      <div class="creative-card reveal">
+        <div class="creative-card-header">
+          <div class="creative-icon" style="background:#fef3c7;">🎙️</div>
+          <div><div class="creative-card-title">Kalimaya Bhaskara FM</div><div class="creative-card-sub">Internship — Kompas Gramedia · 2025</div></div>
+        </div>
+        <div class="creative-card-body">
+          <div class="creative-stats">
+            <div class="creative-stat"><div class="creative-stat-num">301</div><div class="creative-stat-label">Contents Made</div></div>
+            <div class="creative-stat"><div class="creative-stat-num">5mo</div><div class="creative-stat-label">Duration</div></div>
+          </div>
+          <p class="creative-desc">Produced news feeds, music updates, video reels, and event recaps. Handled audio editing and live stream operations via OBS.</p>
+        </div>
+      </div>
+      <div class="creative-card reveal">
+        <div class="creative-card-header">
+          <div class="creative-icon" style="background:#dcfce7;">📰</div>
+          <div><div class="creative-card-title">Buletin Himanika 2024</div><div class="creative-card-sub">Publication · Camaraderie Edition</div></div>
+        </div>
+        <div class="creative-card-body">
+          <p class="creative-desc">Contributed to the official HIMANIKA UB bulletin — Camaraderie edition. Available on Issuu.</p>
+          <a href="https://issuu.com/himanikaub/docs/buletin_2024_camaraderie" target="_blank" style="display:inline-block;margin-top:0.8rem;font-family:'Nunito',sans-serif;font-size:0.8rem;font-weight:700;color:var(--cartoon-purple);text-decoration:none;">Read Publication →</a>
+        </div>
+      </div>
+      <div class="creative-card reveal">
+        <div class="creative-card-header">
+          <div class="creative-icon" style="background:#fce7f3;">🎬</div>
+          <div><div class="creative-card-title">Viva La Comunicacion 2024</div><div class="creative-card-sub">PDD Coordinator · Apr–Nov 2024</div></div>
+        </div>
+        <div class="creative-card-body">
+          <div class="creative-stats">
+            <div class="creative-stat"><div class="creative-stat-num">6</div><div class="creative-stat-label">Team Members</div></div>
+            <div class="creative-stat"><div class="creative-stat-num">1,088</div><div class="creative-stat-label">IG Followers</div></div>
+          </div>
+          <p class="creative-desc">Led publication, documentation & decoration team. Coordinated cross-functionally with 5 divisions to deliver all visual content needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-card reveal">
+    <div class="contact-emoji">👋</div>
+    <h2 class="contact-title">Let's Connect!</h2>
+    <p class="contact-sub">I'm open to internship, part-time, or entry-level opportunities in HR, Creative, or Data roles. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:muhamadalfarezi5@gmail.com" class="contact-link">
+        <div class="contact-link-icon">✉️</div>muhamadalfarezi5@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/muhammad-al-fharezy-569518297" target="_blank" class="contact-link">
+        <div class="contact-link-icon">💼</div>LinkedIn — Muhammad Al Fharezy
+      </a>
+      <a href="https://instagram.com/alfhr_vzy" target="_blank" class="contact-link">
+        <div class="contact-link-icon">📸</div>Instagram — @alfhr_vzy
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Muhammad Al Fharezy · Built with ☕ and a lot of organizational experience</p>
+</footer>
+
+<script>
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 25; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*2}s;width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;background:${Math.random()>0.5?'#c084fc':'#f472b6'}`;
+    starsContainer.appendChild(star);
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { setTimeout(() => entry.target.classList.add('visible'), 100); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding = window.scrollY > 50 ? '0.8rem 4rem' : '1.2rem 4rem';
+  });
+</script>
+</body>
+</html>
